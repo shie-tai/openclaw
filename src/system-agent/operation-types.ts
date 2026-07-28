@@ -29,6 +29,7 @@ export type SystemAgentOperation =
   | { kind: "channel-setup"; channel: string }
   | { kind: "skills-setup" }
   | { kind: "search-setup" }
+  | { kind: "memory-import" }
   | {
       kind: "open-setup";
       target: "guided" | "classic" | "channels" | "search";

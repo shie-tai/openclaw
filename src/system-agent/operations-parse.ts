@@ -126,6 +126,7 @@ const CHANNEL_INFO_RE =
 const SKILLS_SETUP_RE = /^(?:configure|set\s*up|setup)\s+skills$/i;
 const SEARCH_SETUP_RE =
   /^(?:(?:configure|set\s*up|setup)\s+(?:web\s+)?search|(?:web\s+)?search\s+provider\s+setup)$/i;
+const MEMORY_IMPORT_RE = /^(?:import\s+memor(?:y|ies)|memory\s+import)$/i;
 const OPEN_GUIDED_SETUP_RE =
   /^(?:open\s+setup\s+wizard|setup\s+wizard|menu\s+setup|use\s+the\s+(?:setup\s+)?wizard)$/i;
 const OPEN_CLASSIC_SETUP_RE = /^(?:open\s+classic(?:\s+setup)?\s+wizard|classic\s+setup)$/i;
@@ -133,7 +134,7 @@ const OPEN_CHANNEL_SETUP_RE = /^open\s+channel\s+wizard(?:\s+for\s+(?<channel>[a
 const OPEN_SEARCH_SETUP_RE = /^open\s+(?:web\s+)?search\s+wizard$/i;
 
 const NO_MATCH_MESSAGE =
-  "I can run doctor/status/health, check or restart Gateway, list agents/models, configure skills or web search, set default model, connect channels (`connect telegram`), show `channel info <channel>`, open the setup wizard, show audit, or switch to your agent TUI.";
+  "I can run doctor/status/health, check or restart Gateway, list agents/models, configure skills or web search, import memory, set default model, connect channels (`connect telegram`), show `channel info <channel>`, open the setup wizard, show audit, or switch to your agent TUI.";
 /**
  * Parse one user command into OpenClaw's closed operation union. Anything
  * that does not match the anchored grammar exactly returns kind "none" so the
@@ -253,6 +254,9 @@ export function parseSystemAgentOperation(input: string): SystemAgentOperation {
   }
   if (SEARCH_SETUP_RE.test(trimmed)) {
     return { kind: "search-setup" };
+  }
+  if (MEMORY_IMPORT_RE.test(trimmed)) {
+    return { kind: "memory-import" };
   }
   const modelSetupMatch = trimmed.match(MODEL_SETUP_RE);
   if (modelSetupMatch) {
